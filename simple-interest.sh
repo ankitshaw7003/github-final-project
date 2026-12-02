@@ -1,14 +1,28 @@
-
 #!/bin/bash
+# This script calculates simple interest given principal,
+# annual rate of interest and time period in years.
 
-# Simple Interest Calculator
+# Do not use this in production. Sample purpose only.
 
-echo "Simple Interest Calculator"
+# Author: Upkar Lidder (IBM)
+# Additional Authors:
+# ankitshaw7003
 
-read -p "Enter Principal: " p
-read -p "Enter Rate of Interest: " r
-read -p "Enter Time (in years): " t
+# Input:
+# p, principal amount
+# t, time period in years
+# r, annual rate of interest
 
-si=$((p * r * t / 100))
+# Output:
+# simple interest = p*t*r
 
-echo "Simple Interest: $si"
+echo "Enter the principal:"
+read p
+echo "Enter time period in years:"
+read t
+echo "Enter rate of interest per year:"
+read r
+
+s=$(echo "scale=2; $p * $t * $r / 100" | bc)
+echo "The simple interest is: "
+echo $s
